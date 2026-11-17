@@ -57,7 +57,7 @@ function stepsFor(mapIsEmpty: boolean, hasTours: boolean): Step[] {
         target: '[data-start-here="tour-controls"]',
         title: 'Step through a tour',
         body:
-          'Use Continue Tour and Prev. Each stop says what it is and how it leads to the next, and links to its code in VS Code or on GitHub. Exit tour (or Esc) takes you back to the whole map.',
+          'Use Next and Prev. Each stop says what it is and how it leads to the next, and links to its code in VS Code or on GitHub. Exit tour (or Esc) takes you back to the whole map.',
         showTour: true,
       },
     );

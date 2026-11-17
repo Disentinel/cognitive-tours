@@ -1130,7 +1130,7 @@ export default function CognitiveToursApp() {
                       disabled={isLastTourStep}
                       className="px-3 py-1.5 text-base font-semibold text-white bg-green-600 rounded-md shadow-sm hover:bg-green-700 disabled:opacity-40 disabled:hover:bg-green-600"
                     >
-                      Continue Tour →
+                      Next →
                     </button>
                     <button
                       onClick={() => selectTour(null)}

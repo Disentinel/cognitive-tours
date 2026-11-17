@@ -11,7 +11,7 @@ yourself; writing it is how the understanding gets built. See the
 
 | Site | What it's for |
 |---|---|
-| [The demo](https://cognitive-tours-demo.vercel.app) | A copy of the author's own map of Cognitive Tours. Choose **"A Research Story Behind Cognitive Tours"** in the tour selector and step through it with **Continue Tour**. It's reset every hour, so edits don't last. |
+| [The demo](https://cognitive-tours-demo.vercel.app) | A copy of the author's own map of Cognitive Tours. Choose **"A Research Story Behind Cognitive Tours"** in the tour selector and step through it with **Next**. It's reset every hour, so edits don't last. |
 | [The Flask example](https://cognitive-tours-demo-flask.vercel.app) | The same tool used on a codebase its author didn't write (a fork of Flask). |
 | **A sandbox of your own** | A blank map for writing your own waypoints and tours: ask the author for one. |
 
@@ -21,7 +21,7 @@ yourself; writing it is how the understanding gets built. See the
 - Drag from one waypoint to another to connect them, and name the link
   (for example "motivates" or "implemented by").
 - **+ New Tour**: pick waypoints in order and write the narrative for each
-  stop. Then step through it with **Continue Tour**, or switch to **Markdown View**.
+  stop. Then step through it with **Next**, or switch to **Markdown View**.
 
 **Point a sandbox at your code.** Both settings belong to your browser, so
 each person sets their own:

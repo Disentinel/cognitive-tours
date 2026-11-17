@@ -1,5 +1,5 @@
 @AGENTS.md
-Last updated: November 16 2026
+Last updated: November 10 2026
 
 # CLAUDE.md — The Cognitive Bridge
 > This file is the cognitive layer — the bridge between intent (Spec Kit), 
@@ -404,12 +404,6 @@ create yourself repair your own cognitive debt. AI is a scaffold, not a substitu
   sites, and mostly other people's edits). Covered by 
   `tests/new-halo.spec.ts` ✅
 
-- **"Next →" is now "Continue Tour →"** (Nov 16) in Tour Controls, 
-  beside "← Prev" and "Exit tour" (from the Session 14 small-improvements 
-  list). The Start here walkthrough, README and GETTING-STARTED say 
-  "Continue Tour" too; the Start here card's own Next button is 
-  unchanged ✅
-
 ### What is NOT yet built
 - File content preview in detail panel
 - AI-guided waypoint creation
@@ -691,6 +685,8 @@ create yourself repair your own cognitive debt. AI is a scaffold, not a substitu
 - Docent narrative bar hard to see in graph view — contrast/visibility 
   issue noted Session 13, needs investigation (color? size? overlap with 
   graph elements?). Need to play around with this.
+  - Rename "Next" button to "Continue tour" in the Tour Controls panel 
+  (Session 14, drafted from ChatGPT mockup inspiration, not yet done).
 
 
 ---
