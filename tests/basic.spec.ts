@@ -239,7 +239,7 @@ test('tour navigation increments step counter', async ({ page }) => {
   await page.getByLabel('Tour:')
     .selectOption({ label: 'New Developer Orientation' });
   await expect(page.getByText(/Step 1 of/)).toBeVisible();
-  await page.getByRole('button', { name: 'Next →' }).click();
+  await page.getByRole('button', { name: 'Continue Tour →' }).click();
   await expect(page.getByText(/Step 2 of/)).toBeVisible();
 });
 
@@ -436,7 +436,7 @@ test.describe('tour stop focus', () => {
     await modal.getByRole('button', { name: 'Save' }).click();
 
     await page.getByLabel('Tour:').selectOption({ label: tourName });
-    await page.getByRole('button', { name: 'Next →' }).click();
+    await page.getByRole('button', { name: 'Continue Tour →' }).click();
 
     const pane = page.locator('.react-flow__pane');
     const current = page.locator('[data-current-stop="true"]');
@@ -727,7 +727,7 @@ test.describe('markdown view opens at the current stop', () => {
     await modal.getByRole('button', { name: 'Save' }).click();
 
     await page.getByLabel('Tour:').selectOption({ label: tourName });
-    for (let i = 0; i < 9; i++) await page.getByRole('button', { name: 'Next →' }).click();
+    for (let i = 0; i < 9; i++) await page.getByRole('button', { name: 'Continue Tour →' }).click();
     await page.getByRole('button', { name: 'Markdown View' }).click();
 
     await expect(page.locator('#stop-9')).toBeInViewport();

@@ -42,7 +42,7 @@ Then restart Claude Code. Details, other ways to install, and updating: [Skills 
 | Ask Claude Code | On the map |
 |---|---|
 | "Make a starting map of this repo" | Click **Start here** for the walkthrough |
-| "Help me record what I just did" | Pick a tour and step through it with **Next** |
+| "Help me record what I just did" | Pick a tour and step through it with **Continue Tour** |
 | "Add this to a tour" | Open a stop's file in VS Code or on GitHub |
 | "Is my map out of date with the code?" | Write the bridge from one stop to the next in **Edit tour** |
 | "Which of my tours are stale?" | Filter by layer (intent, technical) to see one view of the map |
