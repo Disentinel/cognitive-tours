@@ -1,5 +1,5 @@
 @AGENTS.md
-Last updated: November 10 2026
+Last updated: December 1 2026
 
 # CLAUDE.md — The Cognitive Bridge
 > This file is the cognitive layer — the bridge between intent (Spec Kit), 
@@ -403,6 +403,15 @@ create yourself repair your own cognitive debt. AI is a scaffold, not a substitu
   refresh manually right?"); chosen over polling (requests on all 19 
   sites, and mostly other people's edits). Covered by 
   `tests/new-halo.spec.ts` ✅
+
+- **Stays light in dark-mode browsers** (Dec 1; `app/globals.css`). 
+  Students in dark mode saw near-white text on the app's white panels: 
+  the Next.js starter's `prefers-color-scheme: dark` block flipped the 
+  body text colour, but every panel has a fixed light background. The 
+  block is gone and `:root` declares `color-scheme: light`, so forms and 
+  scrollbars stay light too. A real dark theme is left for later (it 
+  would touch most components and the type colours). CSS only; no data. 
+  Covered by `tests/dark-mode.spec.ts` ✅
 
 ### What is NOT yet built
 - File content preview in detail panel

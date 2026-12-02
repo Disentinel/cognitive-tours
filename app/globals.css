@@ -1,9 +1,13 @@
 @import "tailwindcss";
 @import "@xyflow/react/dist/style.css";
 
+/* Light only, whatever the OS setting: panels, forms and the tour editor
+   use fixed light backgrounds, so a dark-mode text colour made them
+   unreadable. (The Next.js starter's dark block was removed on Dec 1.) */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -11,13 +15,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
