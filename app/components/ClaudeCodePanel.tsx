@@ -78,6 +78,7 @@ const SKILLS: { name: string; when: string }[] = [
   { name: 'suggest-tour', when: 'Fits new waypoints into tours after you OK it; you write each stop’s narrative.' },
   { name: 'audit-waypoints', when: 'Checks waypoints against the code they link to.' },
   { name: 'audit-tours', when: 'Finds recent changes no waypoint or tour covers, and stale narratives.' },
+  { name: 'audit-intent', when: 'Checks your goals, needs, features and decisions against what the code now does.' },
 ];
 
 // Header button and modal listing the plugin's skills with this site's address.
@@ -132,7 +133,7 @@ export function ClaudeCodeSkillsButton({ mapIsEmpty }: { mapIsEmpty: boolean }) 
             </div>
             <div className="flex flex-col gap-4 px-6 pb-6 overflow-y-auto text-sm text-gray-700">
               <p data-testid="skills-intro">
-                Five skills for <a className="underline" href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a>,
+                Six skills for <a className="underline" href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a>,
                 run in a copy of the repo this map describes. The suggest skills add the waypoints, links
                 and tour stops you approve; you write the descriptions and narratives. The audit skills only
                 read and report. first-tours drafts a whole starting map, marked as drafted.

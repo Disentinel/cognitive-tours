@@ -1,5 +1,5 @@
 @AGENTS.md
-Last updated: December 1 2026
+Last updated: December 3 2026
 
 # CLAUDE.md — The Cognitive Bridge
 > This file is the cognitive layer — the bridge between intent (Spec Kit), 
@@ -262,9 +262,9 @@ create yourself repair your own cognitive debt. AI is a scaffold, not a substitu
   anyone else can use them in their own repos: 
   `/plugin install cognitive-tours --marketplace 
   margaretstorey/cognitive-tours` (this repo is the marketplace: 
-  `.claude-plugin/marketplace.json` → `plugins/cognitive-tours/`, v0.2.0 since Nov 7, when the suggest skills started adding what you approve to the map; 0.1.1 earlier the same day gave each skill's description the plain requests that should start it). 
-  All five ship: first-tours, suggest-waypoint, suggest-tour, 
-  audit-waypoints and audit-tours, typed as 
+  `.claude-plugin/marketplace.json` → `plugins/cognitive-tours/`, v0.3.0 since Dec 3, when audit-intent was added; v0.2.0 since Nov 7, when the suggest skills started adding what you approve to the map; 0.1.1 earlier the same day gave each skill's description the plain requests that should start it). 
+  All six ship: first-tours, suggest-waypoint, suggest-tour, 
+  audit-waypoints, audit-tours and audit-intent, typed as 
   `/cognitive-tours:<skill>`. **One copy of each:** the files live in 
   `plugins/cognitive-tours/skills/`, and each `.claude/skills/<name>/SKILL.md` 
   here is a symlink to it, so the short names still work in this repo 
@@ -412,6 +412,24 @@ create yourself repair your own cognitive debt. AI is a scaffold, not a substitu
   scrollbars stay light too. A real dark theme is left for later (it 
   would touch most components and the type colours). CSS only; no data. 
   Covered by `tests/dark-mode.spec.ts` ✅
+
+- **An audit for intent drift: `/audit-intent`** (Dec 3; plugin 0.3.0; 
+  `plugins/cognitive-tours/skills/audit-intent/SKILL.md`). The other 
+  two audits check the map against the code; this one checks the 
+  *intent* (Goal, User Need, Feature and ADR waypoints, plus the repo's 
+  constitution, specs, ADR files and Key decisions) against recent 
+  commits and Bram's worklist history, matched through the map's links 
+  and by subject. Each finding, one at a time, quotes the intent and the 
+  change and asks the user which it is: the code **works against the 
+  intent**, or the **intent is out of date** because the code moved on 
+  deliberately (the Triple Debt model's intent debt). Read-only like the 
+  other audits: it never writes to the map or the repo, and the user 
+  makes every fix. Doesn't flag unbuilt intent, or an ADR whose 
+  replacement is already recorded. Asked for Nov 11 ("as the code 
+  changes it violates my intent somehow or my intent descriptions need 
+  to be updated"); the stale ADR *AI asks, the human writes* is the 
+  example it would have caught. Listed in the Claude Code skills panel 
+  (covered by `tests/basic.spec.ts`) ✅
 
 ### What is NOT yet built
 - File content preview in detail panel

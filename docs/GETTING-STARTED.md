@@ -45,7 +45,7 @@ Use **Download backup** (top right) to save a copy, and **Export tour** or
 
 ## 3. The AI skills (Claude Code)
 
-Five [Claude Code](https://claude.com/claude-code) skills come as one
+Six [Claude Code](https://claude.com/claude-code) skills come as one
 plugin, **cognitive-tours**. Install it once and it works in every repo you
 open Claude Code in. **In your terminal:**
 
@@ -72,6 +72,7 @@ pick up the skills.
 | `/cognitive-tours:suggest-tour` | Suggests where new waypoints fit in tours and, after you OK it, makes the change, one tour at a time, keeping every existing narrative. You write the tour description and the new narratives in **Edit tour**. |
 | `/cognitive-tours:audit-waypoints` | Checks code, ADR and test waypoints against the files they link to, and lists what has drifted, and checks every waypoint's file path still exists (naming the commit that removed a missing file). |
 | `/cognitive-tours:audit-tours` | Finds recently changed files that no waypoint or tour covers, stale or repetitive narratives, redundant links, and edge labels drifting apart (near-duplicates, reversed directions). |
+| `/cognitive-tours:audit-intent` | Checks your goals, user needs, features and decisions (on the map and in the repo's constitution, specs and ADRs) against what recent commits did, and asks you about each gap: does the change work against your intent, or is the intent out of date? Reports one finding at a time and changes nothing. |
 
 **Every site's header has a Claude Code skills button** that lists these
 commands with that site's address already filled in, each with a Copy

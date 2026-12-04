@@ -922,7 +922,7 @@ test.describe('empty map points to /first-tours', () => {
 });
 
 test.describe('Claude Code skills panel', () => {
-  const SKILLS = ['first-tours', 'suggest-waypoint', 'suggest-tour', 'audit-waypoints', 'audit-tours'];
+  const SKILLS = ['first-tours', 'suggest-waypoint', 'suggest-tour', 'audit-waypoints', 'audit-tours', 'audit-intent'];
 
   test('lists every skill with this site filled in, copies a command, and closes on Escape', async ({ page, context, baseURL }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);

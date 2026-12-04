@@ -93,7 +93,7 @@ Tours link waypoints according to a goal (name of the tour)
 
 ## Skills for Claude Code
 
-A Claude Code plugin, **cognitive-tours**, bundles five skills that work in
+A Claude Code plugin, **cognitive-tours**, bundles six skills that work in
 any repo. Install it once, **in your terminal**:
 
 ```
@@ -130,6 +130,11 @@ the right skill.
   the code: descriptions that no longer match their files, file paths that
   no longer exist (with the commit that removed them), stale tour
   narratives, and edge labels drifting apart.
+- **`audit-intent`**: checks your intent against the code: your goals, user
+  needs, features and decisions (on the map and in the repo's constitution,
+  specs and ADRs) against what recent commits did. Each finding asks you
+  which it is: a change that works against your intent, or intent that's
+  out of date because the code moved on deliberately. It only reports.
 
 **Try the skills on the demo.** The skills run in a copy of the repo a map
 describes, and the demo maps this repo. In a terminal:
