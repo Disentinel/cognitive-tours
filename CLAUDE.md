@@ -23,7 +23,7 @@ create yourself repair your own cognitive debt. AI is a scaffold, not a substitu
 
 **Domains:** cognitive.tours | cognitivetours.dev
 **GitHub:** margaretstorey/cognitive-tours
-**Research foundation:** Triple Debt Model paper (arXiv:2603.22106) see ACM Queue paper
+**Research foundation:** Triple Debt Model paper, ACM Queue: https://queue.acm.org/doi/10.1145/3807966 (preprint arXiv:2603.22106)
 
 ---
 
