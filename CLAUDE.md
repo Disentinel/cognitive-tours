@@ -580,8 +580,8 @@ create yourself repair your own cognitive debt. AI is a scaffold, not a substitu
   `app/api/`); the app asks once per browser and remembers it. Reading 
   stays open, so backups, the nightly jobs, the skills and the restore 
   tool (which writes through `turso db shell`) are unaffected. **Only 
-  your own site has a passcode** (since Nov 11). The team sites (Test, 
-  Finito, Vitalitree, Evernear, Elevate, Poold, Ciara) shared one from 
+  your own site has a passcode** (since Nov 11). The seven team 
+  sites (listed in `CLAUDE.local.md`) shared one from 
   Nov 5 to Nov 11; it was removed from all seven (setting deleted, each 
   redeployed from `stable`), the user's choice after it got in the way 
   of the skills. They're now open like the demo and sandboxes, protected 
