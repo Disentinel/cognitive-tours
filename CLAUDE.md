@@ -784,7 +784,14 @@ presets in "What is built and working" for the concrete implementation.
   not a deliverable.
 - **Web app, not VS Code extension** — tool-agnostic, shareable URL. VS Code
   link is provided as a convenience but the tool doesn't require VS Code.
-- **Single user for now** — no auth, no multi-project, no collaboration yet.
+- **One map, many people; no accounts yet** (Nov 2026, for the Startup
+  Studio teams; this replaces "Single user for now"). Each team shares
+  one site, and everyone on the team edits the same map: what a
+  teammate adds shows up when you come back to the tab. Still not
+  built: logins, several projects on one site, and any protection when
+  two people save at once (the last save wins, and saving **Edit tour**
+  replaces the whole stop list). Backups, Undo for deletes and an
+  optional per-site passcode are the safety net for now.
 - **Turso for cloud, SQLite locally** — Vercel deployment live; Turso provides persistent SQLite across deploys.
 - **Layout adjustment, not auto-layout** (Nov 7): new waypoints get room 
   by pushing neighbours aside (`app/lib/make-room.ts`), never by 
