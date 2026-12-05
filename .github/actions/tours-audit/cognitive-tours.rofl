@@ -1,0 +1,136 @@
+-- cognitive-tours.rofl — the lookup half of the Cognitive Tours skills,
+-- plugin 0.3.0 (audit-tours, audit-waypoints, audit-intent), as rules over a
+-- map and the repo it describes. Facts come from scan.py.
+--
+-- The skills ask a model for two kinds of thing. Judgment (a bridge that does
+-- not bridge, a description that no longer matches its file, whether a change
+-- works against an intent or the intent is out of date) stays with the model
+-- and the author. Lookup is here: it gives the same answer every run, and
+-- `why` says how. Nothing writes to the map; every finding is a question.
+edb(waypoint).        -- waypoint(Id, Label)
+edb(wtype).           -- wtype(Id, Type)
+edb(anchored).        -- anchored(Id, File)            filePath, ./ dropped
+edb(external).        -- external(Id, Url)             filePath is a link
+edb(file_exists).     -- file_exists(File)
+edb(gone_in).         -- gone_in(File, Hash, Day, Subject)   git: deleted or renamed
+edb(renamed_to).      -- renamed_to(File, New)
+edb(drafted).         -- drafted(Id)                   "drafted/written by Claude"
+edb(says_replaced).   -- says_replaced(Id)             "superseded", "reversed", "replaced by"
+edb(map_status).      -- map_status(Id, deferred)
+edb(edge).            -- edge(From, Label, To)
+edb(label_stem).      -- label_stem(Label, Stem, K)    first word, -ed/-es/-s dropped; K orders labels
+edb(tour).            -- tour(Id, Name)
+edb(tour_updated).    -- tour_updated(Id, Day)
+edb(stop).            -- stop(Tour, N, Waypoint)
+edb(narrative).       -- narrative(Tour, N)
+edb(bridge_mentions). -- bridge_mentions(Tour, N, W)
+edb(adr_doc).         -- adr_doc(File, Status)
+edb(since).           -- since(Day)
+edb(described).       -- described(Id, Text)          the waypoint's description
+edb(at).              -- at(Id, X, Y)                where the author put it on the map
+edb(bridge_text).     -- bridge_text(Tour, N, Text)   the narrative from stop N to N+1
+edb(changed_since).   -- changed_since(File)           exists now, touched since
+edb(last_changed).    -- last_changed(File, Day)
+edb(skipped).         -- skipped(File, Why)            lockfile, generated, backup, doc
+edb(touched).         -- touched(File, Hash, Day, Subject)
+
+-- The map's edge vocabulary (audit-tours, Section D): label, source type, target type.
+vocab("motivates", "Goal", "User Need").
+vocab("supported by", "User Need", "Feature").
+vocab("contains", "Feature", "Feature").
+vocab("implemented by", "Feature", "Code Component").
+vocab("decomposes into", "Code Component", "Code Component").
+vocab("leads to", "ADR", "Code Component").
+vocab("leads to", "ADR", "Feature").
+vocab("validates", "Test", "Feature").
+vocab("threatens", "Risk", "Feature").
+vocab("threatens", "Risk", "ADR").
+
+linked(A, B)        :- edge(A, _, B).
+in_tour(W)          :- stop(_, _, W).
+anchored_file(F)    :- anchored(_, F).
+covered(F)          :- anchored(W, F), in_tour(W).
+next_stop(T, N, W2) :- stop(T, N, _), M is N + 1, stop(T, M, W2).
+in_vocab(L)         :- vocab(L, _, _).
+
+-- Section A, coverage: what changed since the date that the map does not know.
+counted(F)            :- changed_since(F), not skipped(F, _).
+no_waypoint[audit](F) :- counted(F), not anchored_file(F).
+in_no_tour[audit](F)  :- counted(F), anchored_file(F), not covered(F).
+gap(F) :- no_waypoint[audit](F).
+gap(F) :- in_no_tour[audit](F).
+-- the commit subjects under each gap, raw material for the author's writing
+gap_commit[audit](F, H, S) :- gap(F), touched(F, H, _, S).
+
+-- audit-waypoints, the file path check, every type.
+dead_anchor[audit](W, F)            :- anchored(W, F), not file_exists(F).
+dead_anchor_gone[audit](W, F, H, S) :- dead_anchor[audit](W, F), gone_in(F, H, _, S).
+dead_anchor_moved[audit](W, F, New) :- dead_anchor[audit](W, F), renamed_to(F, New).
+had_history(F)                      :- gone_in(F, _, _, _).
+never_in_repo[audit](W, F)          :- dead_anchor[audit](W, F), not had_history(F).
+
+-- Section C: links not checked.
+external_link[audit](W, U) :- external(W, U).
+
+-- Section B, the parts that are lookup.
+reach_by(A, L, B) :- edge(A, L, B).
+reach_by(A, L, C) :- edge(A, L, B), reach_by(B, L, C).
+redundant_edge[audit](A, L, B) :- reach_by(X, L, B), edge(A, L, X), X != B, edge(A, L, B).
+missing_stop[audit](T, N, W)   :- next_stop(T, N, B), linked(W, B), not in_tour(W), stop(T, N, A), linked(A, W).
+wrong_place[audit](T, N, W)    :- bridge_mentions(T, N, W), next_stop(T, N, B), W != B, not stop(T, _, W).
+silent_stop[audit](T, N)       :- stop(T, N, _), next_stop(T, N, _), not narrative(T, N).
+-- Where a stale bridge is likely: the stop's file changed after the tour was
+-- last saved. Whether the bridge is stale is judgment; that it is older than
+-- the file is a fact.
+bridge_older[audit](T, N, F) :- stop(T, N, W), next_stop(T, N, _), anchored(W, F),
+                                tour_updated(T, U), last_changed(F, D), D > U.
+changed_after[audit](T, N, H, S) :- bridge_older[audit](T, N, F), tour_updated(T, U), touched(F, H, D, S), D > U.
+
+-- Section D: edge labels.
+off_vocab[audit](L) :- edge(_, L, _), not in_vocab(L).
+-- an off-vocabulary label on an edge whose two ends have the types of a
+-- vocabulary label: likely the same meaning, spelled otherwise
+same_ends[audit](L, V, A, B) :- edge(A, L, B), not in_vocab(L), wtype(A, S), wtype(B, T), vocab(V, S, T).
+-- its two ends are a vocabulary label's ends the other way round
+fits(S, T) :- vocab(_, S, T).
+reversed[audit](L, V, A, B)  :- edge(A, L, B), not in_vocab(L), wtype(A, S), wtype(B, T), vocab(V, T, S), not fits(S, T).
+-- two labels of one stem: "implemented in" / "implements", "address by" / "addressed by"
+same_stem[audit](L1, L2) :- label_stem(L1, X, K1), label_stem(L2, X, K2), K1 < K2.
+
+-- Provenance and orphans.
+unverified[audit](W) :- drafted(W).
+orphan[audit](W)     :- waypoint(W, _), not linked(W, _), not linked(_, W), not in_tour(W).
+
+-- ADRs: the doc's Status line against the map.
+map_said(W, deferred) :- map_status(W, deferred).
+map_said(W, accepted) :- wtype(W, "ADR"), not map_status(W, deferred).
+adr_status_drift[audit](W, F, Doc, Map) :- anchored(W, F), adr_doc(F, Doc), map_said(W, Map), Doc != Map.
+adr_unmapped[audit](F) :- adr_doc(F, accepted), not anchored_file(F).
+
+-- audit-intent, step 3 "through the map's links": a changed file, the Code
+-- Component or Test anchored to it, and the intent one or two edges up. The
+-- labels that lead up are the vocabulary's; a label spelled otherwise counts
+-- when it has a vocabulary label's ends and stem (Section D feeds this one), or
+-- when someone said so: said_same is what SKILL.md itself names ("implemented
+-- in", "addressed by", "validated by"); an author adds theirs the same way.
+said_same("implemented in", "implemented by").
+said_same("addressed by", "supported by").
+said_same("address by", "supported by").
+same_stem_as(L, V) :- label_stem(L, X, _), label_stem(V, X, _).
+means(L, L)     :- in_vocab(L).
+means(L, V)     :- said_same(L, V).
+means(L, V)     :- same_ends[audit](L, V, _, _), same_stem_as(L, V).
+means_rev(L, V) :- reversed[audit](L, V, _, _), same_stem_as(L, V).
+intent_type("Goal"). intent_type("User Need"). intent_type("Feature"). intent_type("ADR").
+code_type("Code Component"). code_type("Test").
+down(I, W) :- edge(I, L, W), means(L, V), V != "validates".
+down(I, W) :- edge(W, L, I), means(L, "validates").
+down(I, W) :- edge(W, L, I), means_rev(L, V), V != "validates".
+down(I, W) :- edge(I, L, W), means_rev(L, "validates").
+reaches_intent(W, I) :- down(I, W), wtype(I, T), intent_type(T).
+reaches_intent(W, I) :- down(X, W), down(I, X), wtype(I, T), intent_type(T).
+intent_touched[audit](I, F) :- counted(F), anchored(W, F), wtype(W, C), code_type(C), reaches_intent(W, I).
+-- an ADR the map marks as replaced is history, not a finding
+replaced(W) :- says_replaced(W).
+replaced(W) :- edge(_, "supersedes", W).
+intent_to_judge[audit](I, F) :- intent_touched[audit](I, F), not replaced(I).

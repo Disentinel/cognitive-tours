@@ -1,0 +1,16 @@
+name: Tours audit
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # coverage and the path check read git history
+      - uses: ./.github/actions/tours-audit
+        with:
+          # the site's address stays in a secret, never in the repo; without it the map below is read
+          site: ${{ secrets.COGNITIVE_TOURS_SITE }}
+          map: backups/demo-canonical.json

@@ -1,0 +1,48 @@
+name: Cognitive Tours audit
+description: Check a Cognitive Tours map against the repo it describes, with ROFL rules; every finding comes with its derivation. Reads the map, never writes to it.
+inputs:
+  site:
+    description: The map's site (its /api/data is read with a GET). Pass it from a secret; never write it in a tracked file.
+    default: ''
+  map:
+    description: A map file in the repo, used when no site is given.
+    default: backups/demo-canonical.json
+  since:
+    description: YYYY-MM-DD for coverage; default the date of the newest backups/backup-*.json.
+    default: ''
+  fail-on:
+    description: Comma-separated finding kinds that fail the job (e.g. never_in_repo,dead_anchor_gone,silent_stop). Empty reports only.
+    default: ''
+  rofl-version:
+    default: 1.9.0
+outputs:
+  findings:
+    description: The report, Markdown.
+    value: ${{ steps.audit.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with: { node-version: 22 }
+    - shell: bash
+      run: npm i -g --no-audit --no-fund @grafema/rofl@${{ inputs.rofl-version }}
+    - id: audit
+      shell: bash
+      env:
+        SITE: ${{ inputs.site }}
+        MAP: ${{ inputs.map }}
+        SINCE: ${{ inputs.since }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        HERE: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        work=$(mktemp -d)
+        if [ -n "$SITE" ]; then curl -fsS "${SITE%/}/api/data" > "$work/map.json"; else cp "$MAP" "$work/map.json"; fi
+        python3 "$HERE/scan.py" "$work/map.json" . $SINCE > "$work/map.rofl"
+        set +e
+        python3 "$HERE/report.py" "$work/map.json" "$work/map.rofl" "$HERE/cognitive-tours.rofl" --fail-on "$FAIL_ON" > "$work/report.md"
+        rc=$?
+        set -e
+        cat "$work/report.md" >> "$GITHUB_STEP_SUMMARY"
+        { echo 'report<<EOF_REPORT'; cat "$work/report.md"; echo 'EOF_REPORT'; } >> "$GITHUB_OUTPUT"
+        exit $rc
